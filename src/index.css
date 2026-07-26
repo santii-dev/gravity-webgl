@@ -1,11 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Raleway:wght@400;500;600;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
+  --font-display: "Outfit", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-raleway: "Raleway", sans-serif;
+  --font-raleway: "DM Sans", sans-serif;
 }
 
 @layer base {
@@ -40,11 +40,11 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(14, 42, 197, 0.18);
+    background: rgba(124, 58, 237, 0.22);
     border-radius: 99px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(14, 42, 197, 0.32);
+    background: rgba(124, 58, 237, 0.38);
   }
 }
 
@@ -76,7 +76,7 @@
   align-items: center;
   justify-content: center;
   background:
-    radial-gradient(circle at 50% 42%, #ffffff 0%, #eef2ff 45%, #dbe4ff 100%);
+    radial-gradient(circle at 50% 42%, #ffffff 0%, #faf5ff 45%, #ede9fe 100%);
   overflow: hidden;
   transition: opacity 0.55s cubic-bezier(0.65, 0, 0.35, 1);
 }
@@ -99,13 +99,13 @@
   font-size: 10px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #6b7bb5;
+  color: #9d8ec4;
 }
 
 .loader-bar {
   width: clamp(180px, 32vw, 280px);
   height: 2px;
-  background: rgba(14, 42, 197, 0.14);
+  background: rgba(124, 58, 237, 0.14);
   border-radius: 99px;
   overflow: hidden;
   position: relative;
@@ -114,16 +114,16 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 0%;
-  background: linear-gradient(90deg, #5175ff 0%, #0e2ac5 100%);
+  background: linear-gradient(90deg, #a78bfa 0%, #7c3aed 100%);
   border-radius: 99px;
   transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 0 14px rgba(47, 105, 255, 0.55);
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.55);
 }
 .loader-pct {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.1em;
-  color: #0e2ac5;
+  color: #6d28d9;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

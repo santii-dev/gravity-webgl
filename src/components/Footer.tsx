@@ -12,27 +12,27 @@ const fadeUp = {
 };
 
 const COLUMNS = [
-  { title: 'Studio', links: ['Works', 'Services', 'Process', 'Careers'] },
-  { title: 'Company', links: ['Story', 'Team', 'Journal', 'Contact'] },
-  { title: 'Social', links: ['Twitter', 'Instagram', 'LinkedIn', 'Dribbble'] },
+  { title: 'Lab', links: ['Projects', 'Experiments', 'Process', 'Careers'] },
+  { title: 'Studio', links: ['About', 'Team', 'Insights', 'Connect'] },
+  { title: 'Social', links: ['Twitter', 'Instagram', 'LinkedIn', 'Behance'] },
 ];
 
 export default function Footer() {
   return (
     <footer className="relative z-10 w-full bg-neutral-950 text-white rounded-t-[2.5rem] md:rounded-t-[4rem] overflow-hidden">
       {/* Soft glow bloom top-right echoing the bubble palette */}
-      <div className="pointer-events-none absolute -top-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,_#2f69ff66_0%,_transparent_65%)] blur-2xl" />
-      <div className="pointer-events-none absolute -bottom-40 -left-32 w-[32rem] h-[32rem] rounded-full bg-[radial-gradient(circle,_#5175ff44_0%,_transparent_65%)] blur-2xl" />
+      <div className="pointer-events-none absolute -top-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,_#7c3aed66_0%,_transparent_65%)] blur-2xl" />
+      <div className="pointer-events-none absolute -bottom-40 -left-32 w-[32rem] h-[32rem] rounded-full bg-[radial-gradient(circle,_#a78bfa44_0%,_transparent_65%)] blur-2xl" />
 
       {/* Scrolling marquee ticker */}
       <div className="border-b border-white/10 py-5 overflow-hidden">
         <div className="marquee-track text-[clamp(28px,6vw,64px)] font-raleway font-medium tracking-tight text-white/90">
           {Array.from({ length: 2 }).map((_, k) => (
             <span key={k} className="flex items-center">
-              {['Less noise', 'More gravity', 'Design with weight', 'Let’s build'].map((t, i) => (
+              {['Ideas in orbit', 'Build with Nova', 'Design in motion', 'Let’s create'].map((t, i) => (
                 <span key={i} className="flex items-center">
                   <span className="px-8">{t}</span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#2f69ff]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#7c3aed]" />
                 </span>
               ))}
             </span>
@@ -52,18 +52,18 @@ export default function Footer() {
             custom={0}
           >
             <p className="font-mono text-[11px] tracking-[0.25em] uppercase text-white/40 mb-5">
-              [ Let’s collaborate ]
+              [ Start something new ]
             </p>
             <h2 className="font-raleway font-medium text-4xl md:text-6xl leading-[0.95] tracking-tight">
-              Have an idea<br />with real weight?
+              Got a vision<br />worth launching?
             </h2>
 
             <a
-              href="mailto:hello@gravity.studio"
+              href="mailto:hello@nova.studio"
               className="group inline-flex items-center gap-4 mt-9 pl-7 pr-2 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/30 transition-all duration-300"
             >
-              <span className="font-raleway font-medium text-base md:text-lg">hello@gravity.studio</span>
-              <span className="w-10 h-10 rounded-full bg-[radial-gradient(circle_at_50%_30%,_#5175ff_0%,_#0e2ac5_55%,_#020b40_100%)] flex items-center justify-center group-hover:rotate-45 transition-transform duration-300">
+              <span className="font-raleway font-medium text-base md:text-lg">hello@nova.studio</span>
+              <span className="w-10 h-10 rounded-full bg-[radial-gradient(circle_at_50%_30%,_#a78bfa_0%,_#7c3aed_55%,_#4c1d95_100%)] flex items-center justify-center group-hover:rotate-45 transition-transform duration-300">
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </a>
@@ -104,10 +104,10 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-20 md:mt-28 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div className="flex items-center gap-3">
-            <span className="font-display font-black text-sm tracking-[0.22em] text-white">GRAVITY</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2f69ff]" />
+            <span className="font-display font-black text-sm tracking-[0.22em] text-white">NOVA</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#7c3aed]" />
             <p className="font-mono text-[11px] text-white/40">
-              © 2026 Digital Studio — All rights reserved.
+              © 2026 Creative Lab — All rights reserved.
             </p>
           </div>
           <div className="flex items-center gap-3">

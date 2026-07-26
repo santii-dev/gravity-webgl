@@ -15,47 +15,47 @@ import Loader from './components/Loader';
 import Footer from './components/Footer';
 import { SceneControl } from './types';
 
-// Available luxury aesthetic themes (the hero base palette)
+// Available aesthetic themes (the hero base palette)
 const THEME_PRESETS = {
-  roseGold: {
-    id: 'roseGold',
-    name: 'Royal Blue & Pearl',
-    description: 'Hyper-distinct cobalt spheres floating in soft white-slate gradients.',
-    cssGradient: 'radial-gradient(circle at center, #ffffff 0%, #ecefff 35%, #c2d1ff 100%)',
-    primaryColor: '#2F69FF',
-    color: '#2F69FF',
+  violetPulse: {
+    id: 'violetPulse',
+    name: 'Violet Pulse & Mist',
+    description: 'Electric violet spheres drifting through soft lavender gradients.',
+    cssGradient: 'radial-gradient(circle at center, #ffffff 0%, #f5f0ff 35%, #ddd6fe 100%)',
+    primaryColor: '#7C3AED',
+    color: '#7C3AED',
   },
-  pinkBlush: {
-    id: 'pinkBlush',
-    name: 'Rose Blush & Crème',
-    description: 'Sweet candy pinks and juicy strawberry accents in a pearl studio.',
-    cssGradient: 'radial-gradient(circle at center, #ffffff 0%, #fff0f1 35%, #ffd1d5 100%)',
-    primaryColor: '#FFA6B3',
-    color: '#FFC5C2',
+  coralBlush: {
+    id: 'coralBlush',
+    name: 'Coral Blush & Cream',
+    description: 'Warm coral tones and soft peach accents in a pearl studio.',
+    cssGradient: 'radial-gradient(circle at center, #ffffff 0%, #fff5f0 35%, #fed7aa 100%)',
+    primaryColor: '#FB923C',
+    color: '#FDBA74',
   },
-  voltLime: {
-    id: 'voltLime',
-    name: 'Volt Lime & Slate',
-    description: 'Electric neon volt-lime against a clean white-slate horizon.',
-    cssGradient: 'radial-gradient(circle at center, #ffffff 0%, #fbffe5 35%, #ebffa6 100%)',
-    primaryColor: '#E1FC03',
-    color: '#E1FC03',
+  mintFresh: {
+    id: 'mintFresh',
+    name: 'Mint Fresh & Slate',
+    description: 'Crisp mint green against a clean white-slate horizon.',
+    cssGradient: 'radial-gradient(circle at center, #ffffff 0%, #ecfdf5 35%, #a7f3d0 100%)',
+    primaryColor: '#34D399',
+    color: '#34D399',
   },
-  arcticBlue: {
-    id: 'arcticBlue',
-    name: 'Arctic Sky & Crystal',
-    description: 'Cool arctic crystal blues with a translucent glass sheen.',
-    cssGradient: 'radial-gradient(circle at center, #ffffff 0%, #edfaff 35%, #cdeeff 100%)',
-    primaryColor: '#96E5FF',
-    color: '#96E5FF',
+  skyGlow: {
+    id: 'skyGlow',
+    name: 'Sky Glow & Crystal',
+    description: 'Soft periwinkle blues with a translucent glass sheen.',
+    cssGradient: 'radial-gradient(circle at center, #ffffff 0%, #f0f4ff 35%, #c7d2fe 100%)',
+    primaryColor: '#818CF8',
+    color: '#818CF8',
   },
 } as const;
 
 type ThemeKey = keyof typeof THEME_PRESETS;
 
 // Background gradients matched to the scroll-driven sphere palette.
-const LIME_BG = 'radial-gradient(circle at center, #ffffff 0%, #fbffe5 38%, #e8ff9c 100%)';
-const PINK_BG = 'radial-gradient(circle at center, #ffffff 0%, #fff0f1 38%, #ffd1d5 100%)';
+const MINT_BG = 'radial-gradient(circle at center, #ffffff 0%, #ecfdf5 38%, #a7f3d0 100%)';
+const PEACH_BG = 'radial-gradient(circle at center, #ffffff 0%, #fff7ed 38%, #fed7aa 100%)';
 
 // ---------------------------------------------------------------------------
 // Reveal — scroll-triggered entrance used by section content.
@@ -87,8 +87,8 @@ function Reveal({
 }
 
 export default function App() {
-  const [activeTheme, setActiveTheme] = useState<ThemeKey>('roseGold');
-  const [selectedColor, setSelectedColor] = useState('#2F69FF');
+  const [activeTheme, setActiveTheme] = useState<ThemeKey>('violetPulse');
+  const [selectedColor, setSelectedColor] = useState('#7C3AED');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // Loader handshake
@@ -178,13 +178,13 @@ export default function App() {
 
   const heroGradient = () => {
     const hex = selectedColor.toLowerCase();
-    if (hex === '#ffc5c2' || hex === '#ffa19e') return PINK_BG;
-    if (hex === '#e1fc03') return LIME_BG;
-    if (hex === '#96e5ff') return 'radial-gradient(circle at center, #ffffff 0%, #edfaff 35%, #cdeeff 100%)';
-    if (hex === '#2f69ff') return 'radial-gradient(circle at center, #ffffff 0%, #ecefff 35%, #c2d1ff 100%)';
+    if (hex === '#fdba74' || hex === '#fb923c') return PEACH_BG;
+    if (hex === '#34d399') return MINT_BG;
+    if (hex === '#818cf8') return 'radial-gradient(circle at center, #ffffff 0%, #f0f4ff 35%, #c7d2fe 100%)';
+    if (hex === '#7c3aed') return 'radial-gradient(circle at center, #ffffff 0%, #f5f0ff 35%, #ddd6fe 100%)';
     return THEME_PRESETS[activeTheme].cssGradient;
   };
-  const background = bgStage === 2 ? PINK_BG : bgStage === 1 ? LIME_BG : heroGradient();
+  const background = bgStage === 2 ? PEACH_BG : bgStage === 1 ? MINT_BG : heroGradient();
 
   return (
     <div className="relative w-full">
@@ -216,12 +216,12 @@ export default function App() {
       >
         <div className="pointer-events-auto flex items-center gap-2">
           <span className="font-display font-black text-lg md:text-xl tracking-[0.25em] text-neutral-950 select-none">
-            GRAVITY
+            NOVA
           </span>
         </div>
 
         <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 items-center gap-12 font-raleway text-[14px] font-medium text-neutral-950">
-          {['Works', 'Services', 'Team', 'Story', 'Contact'].map((l) => (
+          {['Projects', 'Lab', 'About', 'Journal', 'Connect'].map((l) => (
             <span key={l} className="hover:opacity-60 cursor-pointer pointer-events-auto transition-opacity duration-200">
               {l}
             </span>
@@ -239,9 +239,9 @@ export default function App() {
 
           <button className="flex items-center gap-3 md:gap-[14px] pl-5 md:pl-6 pr-1.5 py-1.5 rounded-full border border-t-white/90 border-b-white/85 border-x-white/10 bg-white/12 backdrop-blur-xl shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.75),_0_8px_30px_rgba(0,0,0,0.03)] hover:bg-white/18 transition-all duration-300 group cursor-pointer relative overflow-hidden">
             <span className="font-raleway font-medium text-[13px] md:text-[14px] text-neutral-950 select-none pb-[1px] relative z-10">
-              Contact us
+              Start a project
             </span>
-            <div className="w-8 h-8 rounded-full bg-[radial-gradient(circle_at_50%_30%,_#5175ff_0%,_#0e2ac5_55%,_#020b40_100%)] border border-white/85 flex items-center justify-center text-white shadow-[inset_0_3px_5px_rgba(255,255,255,0.7),_0_4px_8px_rgba(14,42,197,0.25)] group-hover:scale-105 transition-transform duration-300 relative z-10">
+            <div className="w-8 h-8 rounded-full bg-[radial-gradient(circle_at_50%_30%,_#a78bfa_0%,_#7c3aed_55%,_#4c1d95_100%)] border border-white/85 flex items-center justify-center text-white shadow-[inset_0_3px_5px_rgba(255,255,255,0.7),_0_4px_8px_rgba(124,58,237,0.25)] group-hover:scale-105 transition-transform duration-300 relative z-10">
               <ChevronRight className="w-4 h-4 stroke-[2.5]" />
             </div>
           </button>
@@ -262,9 +262,9 @@ export default function App() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={revealed ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                className="font-raleway font-medium text-xs md:text-[14px] tracking-[0.05em] text-[#0E2AC5] uppercase select-none mb-4 md:mb-[24px]"
+                className="font-raleway font-medium text-xs md:text-[14px] tracking-[0.05em] text-[#6D28D9] uppercase select-none mb-4 md:mb-[24px]"
               >
-                [ Digital studio ]
+                [ Creative lab ]
               </motion.div>
               <motion.span
                 initial={{ opacity: 0, y: 22 }}
@@ -272,7 +272,7 @@ export default function App() {
                 transition={{ duration: 1, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
                 className="font-raleway font-medium text-[2.6rem] leading-[0.95] sm:text-6xl md:text-[90px] md:leading-none text-neutral-950 tracking-tighter select-none md:whitespace-nowrap"
               >
-                Less noise. More gravity.
+                Ideas in orbit.
               </motion.span>
             </div>
 
@@ -283,11 +283,11 @@ export default function App() {
               className="md:w-[260px] pb-1 md:pb-2.5 flex-shrink-0 text-left"
             >
               <p className="font-raleway font-medium text-[15px] leading-[1.35] text-neutral-950">
-                We design digital experiences that remove distraction and amplify presence.
+                We craft digital products and immersive experiences that spark curiosity and move people.
               </p>
               {/* Copyright / agency credit, hero aesthetic */}
               <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-neutral-500 mt-5">
-                © 2026 — Independent digital agency
+                © 2026 — Independent creative lab
               </p>
               <div className="hidden md:flex items-center gap-2 mt-4 text-neutral-500 animate-pulse">
                 <ArrowDown className="w-3.5 h-3.5" />
@@ -304,20 +304,20 @@ export default function App() {
           {/* Left: heading + copy — flush to the page grid like every section */}
           <div className="lg:col-span-7">
             <Reveal>
-              <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#0E2AC5]/80">
-                [ 02 — Physics ]
+              <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#6D28D9]/80">
+                [ 02 — Motion ]
               </span>
             </Reveal>
             <Reveal delay={0.1}>
               <h2 className="mt-6 font-raleway font-medium text-[2.6rem] leading-[1.0] sm:text-6xl md:text-[80px] md:leading-[0.92] tracking-tight text-neutral-950">
-                When structure<br className="hidden sm:block" /> lets go.
+                When order<br className="hidden sm:block" /> breaks free.
               </h2>
             </Reveal>
             <Reveal delay={0.2}>
               <p className="mt-8 max-w-lg font-raleway text-[16px] md:text-[19px] leading-[1.55] text-neutral-700">
-                Keep scrolling and the field surrenders to gravity. Every sphere obeys
-                real simulated physics — mass, momentum, restitution — tumbling down and
-                bouncing off the floor until the energy finally settles.
+                Scroll and watch the field release into motion. Each sphere follows
+                real-time physics — mass, momentum, restitution — tumbling down and
+                bouncing until the energy finally finds rest.
               </p>
             </Reveal>
           </div>
@@ -326,22 +326,22 @@ export default function App() {
           <div className="lg:col-span-5 lg:pt-3">
             <Reveal delay={0.25} className="relative flex flex-col gap-3.5">
               {[
-                { n: '01', k: 'Solver', v: 'Verlet · 4 sub-steps', d: 'Stable stacking at 60fps' },
-                { n: '02', k: 'Restitution', v: '0.65 — bouncy', d: 'Energy lost on every contact' },
-                { n: '03', k: 'Bodies', v: 'Real-time GPU', d: 'No pre-baked animation' },
+                { n: '01', k: 'Engine', v: 'Verlet · 4 sub-steps', d: 'Stable stacking at 60fps' },
+                { n: '02', k: 'Bounce', v: '0.65 — lively', d: 'Energy lost on every contact' },
+                { n: '03', k: 'Render', v: 'Real-time GPU', d: 'No pre-baked animation' },
               ].map((s) => (
                 <div
                   key={s.k}
-                  className="group relative overflow-hidden rounded-[1.4rem] p-[1px] bg-gradient-to-b from-white/80 via-white/30 to-white/10 shadow-[0_14px_40px_-12px_rgba(14,42,197,0.18)] transition-transform duration-500 hover:-translate-y-0.5"
+                  className="group relative overflow-hidden rounded-[1.4rem] p-[1px] bg-gradient-to-b from-white/80 via-white/30 to-white/10 shadow-[0_14px_40px_-12px_rgba(124,58,237,0.18)] transition-transform duration-500 hover:-translate-y-0.5"
                 >
                   <div className="relative rounded-[1.35rem] bg-white/25 backdrop-blur-xl px-6 py-5">
                     {/* top sheen */}
                     <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent" />
                     <div className="pointer-events-none absolute -inset-y-8 -left-10 w-16 rotate-12 bg-white/30 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-[10px] tracking-[0.18em] text-[#0E2AC5]/70">{s.n}</span>
+                      <span className="font-mono text-[10px] tracking-[0.18em] text-[#6D28D9]/70">{s.n}</span>
                       <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-neutral-400">{s.k}</span>
-                      <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[radial-gradient(circle_at_35%_30%,#5175ff,#0e2ac5)] shadow-[0_0_8px_rgba(47,105,255,0.6)]" />
+                      <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[radial-gradient(circle_at_35%_30%,#a78bfa,#7c3aed)] shadow-[0_0_8px_rgba(124,58,237,0.6)]" />
                     </div>
                     <div className="mt-2 font-raleway font-semibold text-[18px] text-neutral-900">{s.v}</div>
                     <p className="mt-1 font-raleway text-[13px] text-neutral-500">{s.d}</p>
@@ -357,13 +357,13 @@ export default function App() {
       <section className="relative z-10 min-h-[100svh] w-full flex flex-col justify-between py-36 md:py-44 px-6 md:px-12 pointer-events-none">
         <div className="pointer-events-auto">
           <Reveal>
-            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#0E2AC5]/80">
-              [ 03 — Form ]
+            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#6D28D9]/80">
+              [ 03 — Pattern ]
             </span>
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="mt-6 max-w-2xl font-raleway font-medium text-[2.6rem] leading-[1.0] sm:text-6xl md:text-[80px] md:leading-[0.92] tracking-tight text-neutral-950">
-              Chaos, then form.
+              Scatter, then align.
             </h2>
           </Reveal>
         </div>
@@ -371,9 +371,9 @@ export default function App() {
         <div className="self-end max-w-sm text-left md:text-right pointer-events-auto">
           <Reveal delay={0.15}>
             <p className="font-raleway text-[16px] md:text-[19px] leading-[1.55] text-neutral-700">
-              Out of free-fall, the field reassembles — every bubble finding its
+              From free-fall, the field reorganizes — every bubble finding its
               place in a single shape. Move your cursor through it and watch the
-              order ripple, scatter, and recover.
+              pattern ripple, scatter, and return.
             </p>
           </Reveal>
           <Reveal delay={0.28}>
@@ -389,19 +389,19 @@ export default function App() {
       <section className="relative z-10 min-h-[100svh] w-full flex flex-col items-center justify-center text-center py-36 md:py-44 px-6 md:px-12 pointer-events-none">
         <div className="pointer-events-auto max-w-3xl">
           <Reveal>
-            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#0E2AC5]/80">
-              [ 04 — Release ]
+            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#6D28D9]/80">
+              [ 04 — Lift off ]
             </span>
           </Reveal>
           <Reveal delay={0.12}>
             <h2 className="mt-7 font-raleway font-medium text-[2.8rem] leading-[1.0] sm:text-7xl md:text-[88px] md:leading-[0.92] tracking-tight text-neutral-950">
-              And then,<br /> weightless.
+              And then,<br /> boundless.
             </h2>
           </Reveal>
           <Reveal delay={0.24}>
             <p className="mt-8 mx-auto max-w-md font-raleway text-[16px] md:text-[19px] leading-[1.55] text-neutral-700">
               The whole field lifts off the screen and rushes past you — every sphere
-              accelerating into the lens until nothing remains but light. Less noise.
+              accelerating into the lens until nothing remains but light. Pure motion.
             </p>
           </Reveal>
         </div>
@@ -433,7 +433,7 @@ export default function App() {
                   <div className="flex items-center gap-2">
                     <Sliders size={16} className="text-neutral-900" />
                     <span className="font-display font-black text-sm tracking-[0.2em] uppercase text-neutral-950">
-                      Studio Controls
+                      Scene Controls
                     </span>
                   </div>
                   <button
@@ -445,8 +445,8 @@ export default function App() {
                 </div>
 
                 <p className="text-xs text-neutral-400 font-mono mt-4 leading-relaxed italic">
-                  Set the hero sphere palette. As you scroll, the scene morphs to volt-lime,
-                  then rose-pink as the heart assembles.
+                  Set the hero sphere palette. As you scroll, the scene morphs to mint-green,
+                  then warm peach as the heart assembles.
                 </p>
 
                 <div className="mt-8">
@@ -494,7 +494,7 @@ export default function App() {
                   <span>3D COLLISION VERLET</span>
                 </div>
                 <button
-                  onClick={() => { setActiveTheme('roseGold'); setSelectedColor('#2F69FF'); }}
+                  onClick={() => { setActiveTheme('violetPulse'); setSelectedColor('#7C3AED'); }}
                   className="w-full mt-4 flex items-center justify-center gap-1.5 py-2.5 rounded-lg border border-neutral-200 hover:border-neutral-950 hover:bg-neutral-50 transition-all font-mono text-[10px] text-neutral-700 hover:text-neutral-950 font-bold active:scale-95 cursor-pointer"
                 >
                   <RotateCcw size={10} />

@@ -74,7 +74,7 @@ export default function Loader({ ready, onDone }: LoaderProps) {
     <div className={`loader-root ${leaving ? 'is-leaving' : ''}`} aria-hidden={leaving}>
       <motion.div className="loader-content" variants={container} initial="hidden" animate="show">
         <motion.div className="loader-status" variants={item}>
-          {pct < 100 ? 'Calibrating gravity field' : 'Entering orbit'}
+          {pct < 100 ? 'Initializing particle field' : 'Launch sequence'}
         </motion.div>
 
         <motion.div className="loader-bar" variants={item}>

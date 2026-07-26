@@ -104,7 +104,31 @@ export default function FestivityCanvas({
     // --- PALETTE ---
     const getDynamicColors = (baseColor: string) => {
       const hex = baseColor.toLowerCase();
-      if (hex === '#e1fc03') {
+      if (hex === '#34d399') {
+        return {
+          pastel: new THREE.Color('#ECFDF5'), light: new THREE.Color('#A7F3D0'),
+          medium: new THREE.Color('#34D399'), deep: new THREE.Color('#059669'),
+          glass: new THREE.Color('#6EE7B7'),
+        };
+      } else if (hex === '#fdba74' || hex === '#fb923c') {
+        return {
+          pastel: new THREE.Color('#FFF7ED'), light: new THREE.Color('#FFEDD5'),
+          medium: new THREE.Color('#FB923C'), deep: new THREE.Color('#EA580C'),
+          glass: new THREE.Color('#FDBA74'),
+        };
+      } else if (hex === '#818cf8') {
+        return {
+          pastel: new THREE.Color('#F0F4FF'), light: new THREE.Color('#C7D2FE'),
+          medium: new THREE.Color('#818CF8'), deep: new THREE.Color('#4F46E5'),
+          glass: new THREE.Color('#A5B4FC'),
+        };
+      } else if (hex === '#7c3aed') {
+        return {
+          pastel: new THREE.Color('#F5F0FF'), light: new THREE.Color('#DDD6FE'),
+          medium: new THREE.Color('#7C3AED'), deep: new THREE.Color('#5B21B6'),
+          glass: new THREE.Color('#A78BFA'),
+        };
+      } else if (hex === '#e1fc03') {
         return {
           pastel: new THREE.Color('#FBFFE2'), light: new THREE.Color('#EFFE69'),
           medium: new THREE.Color('#E1FC03'), deep: new THREE.Color('#B1E200'),
@@ -148,10 +172,10 @@ export default function FestivityCanvas({
     const palette = getDynamicColors(ballColor);
     const isBlack = ['#141414', '#18181b', '#000000'].includes(ballColor.toLowerCase());
 
-    // Scroll-driven palettes: hero (base) → volt-lime (drop) → rose-pink (heart).
+    // Scroll-driven palettes: hero (base) → mint (drop) → peach (heart).
     const palHero = palette;
-    const palLime = getDynamicColors('#E1FC03');
-    const palPink = getDynamicColors('#FFC5C2');
+    const palLime = getDynamicColors('#34D399');
+    const palPink = getDynamicColors('#FDBA74');
     type Role = BallPhysics['role'];
     const ROLES: Role[] = ['pastel', 'light', 'medium', 'deep', 'glass'];
     // Reusable scratch colours so the per-frame morph allocates nothing.
