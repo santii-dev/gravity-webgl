@@ -1,0 +1,6 @@
+{
+  "name": "Gravity — Digital Studio",
+  "description": "Less noise. More gravity. An independent digital studio site built on a real-time WebGL gravity field of hyper-real pastel spheres — they fly in on load, drop and bounce under gravity, then reassemble into a heart, morphing through cobalt, volt-lime and rose-pink as you scroll. Reacts to your cursor with momentum.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
